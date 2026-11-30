@@ -1,0 +1,37 @@
+VELÚM - PERSIANAS E CORTINAS (by Stratéchne) - DEMONSTRAÇÃO V0.4 (revenda Nova Imagem • fábrica Persianas Requinte)
+
+COMO PUBLICAR (sem banco, sem secrets)
+1. Crie um repositório novo no GitHub (ex.: velum-demo) e arraste o conteúdo desta pasta.
+2. Cloudflare > Workers & Pages > Create > Pages > conecte o repositório.
+   Build command: (vazio)   Output directory: /   -> Deploy.
+3. Abra o endereço .pages.dev e use Ctrl+F5.
+
+COMO FUNCIONA
+- Tela 1: Stratéchne. Tela 2: VELÚM (boas-vindas). Tela 3: sistema (sem volta à apresentação; ao atualizar a página dentro da mesma aba, continua no sistema).
+- A fábrica da demonstração é Persianas Requinte (logo na apresentação, no menu e na cotação).
+- Dados de teste ficam no navegador (botão "Reiniciar dados" recomeça a demonstração).
+- Alternador no topo: Portal da Loja / Painel da Fábrica.
+- Cálculo: tabelas e regras Requinte já carregadas (engine.js). Cotação = custo da fábrica; orçamento = custo x markup da loja.
+
+PORTAL DA LOJA: nova cotação (limites e alertas), cotação (custo) e orçamento (venda) para imprimir/PDF, cotações salvas -> transformar em pedido, pedidos com status, boletos, gerencial (dados da loja, logotipo, markup global e por grupo, markup por item).
+PAINEL DA FÁBRICA: painel, pedidos recebidos (liberar financeiro, mudar status), lojas, estoque, tabela de preços e regras.
+
+PRÓXIMOS PASSOS: banco D1 com login por loja e por fábrica, tabelas Excel completas da Requinte, regras de acionamento/guia/base/corrente, ordem de produção.
+
+NOVIDADES V0.4
+- Cliente informado em cada item: vários clientes na mesma cotação (orçamento sai uma folha por cliente).
+- Campo Tabela: geral ou promocional.
+- Impressão em folha timbrada, A4 paisagem, sem cabeçalhos do navegador (cotação, orçamento e ordem de produção).
+- Nova marca: VELÚM (by Stratéchne), novo ícone e logotipo.
+
+NOVIDADES V0.3
+- Revenda da demonstração: LUIZ SERGIO DELGOBO ME (Nova Imagem Cortinas e Persianas). Fábrica: Persianas Requinte.
+- Promocionais: barra = coluna SEM BANDÔ; bandô = coluna COM BANDÔ (embutido no m²).
+- Tabela normal: bandô por metro linear da largura total, com observação do valor no item.
+- Desconto da revenda por grupo (Painel da Fábrica > Lojas): Rolô 20%, Stripe 20%, Horizontal 18,67%, Vertical 20%. Promocionais sem desconto.
+- m² arredondado em 2 casas (padrão Requinte).
+- Cor do bandô (Branco, Preto, Cinza, Marfim, Marrom) e cortina em ângulo (corte 45° esquerdo/direito, sem custo).
+- Horizontal: cor/código da cor e altura do comando.
+- Observações e botão Editar em cada item.
+- Cotações: selecionar várias e GERAR ORDEM DE PRODUÇÃO (PEDIDO) único para a fábrica, com revenda, clientes e detalhes.
+- Prazo BOLETO 30/60/90 DD (3 boletos).

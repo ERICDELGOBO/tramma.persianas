@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tramma"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2c47"/><stop offset="1" stop-color="#0a1322"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa6"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#bg)"/><g fill="url(#g)"><rect x="110" y="110" width="140" height="64" rx="10"/><rect x="262" y="110" width="140" height="64" rx="10" opacity=".55"/><rect x="110" y="186" width="140" height="64" rx="10" opacity=".55"/><rect x="262" y="186" width="140" height="64" rx="10"/><rect x="110" y="262" width="140" height="64" rx="10"/><rect x="262" y="262" width="140" height="64" rx="10" opacity=".55"/><rect x="110" y="338" width="140" height="64" rx="10" opacity=".55"/><rect x="262" y="338" width="140" height="64" rx="10"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="VELÚM">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2c47"/><stop offset="1" stop-color="#0a1322"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa6"/><stop offset=".55" stop-color="#c8a565"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>
+<linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c98a"/><stop offset="1" stop-color="#8a6a32"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<!-- trilho -->
+<rect x="104" y="118" width="304" height="14" rx="7" fill="url(#g)"/>
+<!-- painel esquerdo (cortina que cai e recolhe para o centro, formando o V) -->
+<path d="M112 146 H214 C214 230 236 318 256 396 C216 330 150 250 112 146 Z" fill="url(#g)"/>
+<path d="M146 146 C160 220 200 300 248 378" fill="none" stroke="#0a1322" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+<path d="M180 146 C188 220 214 300 252 386" fill="none" stroke="#0a1322" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<!-- painel direito -->
+<path d="M400 146 H298 C298 230 276 318 256 396 C296 330 362 250 400 146 Z" fill="url(#g2)"/>
+<path d="M366 146 C352 220 312 300 264 378" fill="none" stroke="#0a1322" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+<path d="M332 146 C324 220 298 300 260 386" fill="none" stroke="#0a1322" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+</svg>
