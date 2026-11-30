@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Proteção da demo: só roda nos endereços oficiais (edite a lista ao definir o domínio) */
+(function(){var OK=['.pages.dev','tramma.com.br','stratechne.com.br','localhost','127.0.0.1'],hn=location.hostname,ok=location.protocol.indexOf('http')===0&&OK.some(function(d){return d.charAt(0)==='.'?hn.slice(-d.length)===d:(hn===d||hn.slice(-d.length-1)==='.'+d)});
+window.__ok=ok;if(!ok){document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div style="font:16px system-ui;max-width:460px;margin:18vh auto;padding:24px;text-align:center;color:#111d30"><h2 style="font-family:Georgia,serif">Tramma – Demonstração</h2><p>Esta demonstração só funciona pelo link oficial enviado pela Stratéchne.</p><p style="color:#6b7686;font-size:14px">Cópias salvas no computador não são suportadas.</p></div>';});}})();
+</script>
+
+<title>Tramma – Persianas e Cortinas</title>
+<link rel="icon" href="assets/tramma-64.png"><link rel="apple-touch-icon" href="assets/tramma-192.png">
+<meta name="theme-color" content="#111d30"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tramma"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--navy:#111d30;--navyd:#0a1322;--ink:#0d1a2d;--gold:#c8a565;--gold2:#e6c98a;--bg:#f3f5f9;--card:#fff;--line:#e3e8f0;--muted:#6f7c90;--text:#18253a;--green:#047857;--red:#b45353;--amber:#b7791f;--r:14px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+button{font:inherit;cursor:pointer}.hidden{display:none!important}
+/* ---------- apresentação ---------- */
+#intro{position:fixed;inset:0;z-index:50;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .6s,transform .6s,visibility .6s;overflow:auto}
+.slide.on{opacity:1;visibility:visible;transform:none}
+#s1{background:linear-gradient(180deg,#fff,#eef1f6)}
+#s1 .logo{width:min(520px,80vw);margin-bottom:18px}
+#s1 .box{max-width:880px;text-align:center}
+.kick{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:700}
+#s1 h2{font-size:clamp(24px,3.4vw,34px);color:var(--ink);margin:8px 0 12px}
+#s1 p{color:#33425a;font-size:clamp(15px,1.5vw,18px);margin:0 0 12px}
+.pillars{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0 26px}
+.pillars span{border:1px solid var(--gold);color:var(--ink);padding:8px 18px;border-radius:99px;font-weight:600;letter-spacing:.06em;background:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left;margin-top:8px}
+.cols>div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:0 6px 24px rgba(17,29,48,.06)}
+.cols h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
+#s2,#s3{background:radial-gradient(circle at 20% 0,#1f3556,#0a1322 60%);color:#e8edf5}
+#s2 .head,#s3 .head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+#s2 .head img,#s3 .head img{width:120px;height:120px;border-radius:28px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#s2 .name,#s3 .name{font:700 clamp(46px,7vw,76px)/1 Georgia,serif;letter-spacing:.08em;background:linear-gradient(135deg,#f3dfa6,#c8a565,#9c7a3c);-webkit-background-clip:text;color:transparent}
+#s2 .sub,#s3 .sub{letter-spacing:.32em;font-size:13px;color:#cfd8e6;margin-top:6px}
+#s2 .forwho{display:flex;align-items:center;gap:14px;background:#fff;border-radius:99px;padding:6px 22px 6px 18px;margin:22px auto 0;width:max-content;max-width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}#s2 .forwho span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b5a4f;font-weight:700}#s2 .forwho img{height:46px}
+#s2 .lead,#s3 .lead{max-width:760px;text-align:center;font-size:clamp(15px,1.5vw,18px);color:#cfd8e6;margin:20px auto 22px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;width:100%}
+.feat div{background:rgba(255,255,255,.05);border:1px solid rgba(200,165,101,.35);border-radius:var(--r);padding:14px 16px}
+.feat b{display:block;color:var(--gold2);margin-bottom:4px}.feat span{font-size:13.5px;color:#cfd8e6}
+.welcome{font:700 clamp(22px,3vw,30px) Georgia,serif;color:var(--gold2);margin:24px 0 14px;text-align:center}
+.btn{border:0;border-radius:99px;padding:13px 30px;font-weight:700;letter-spacing:.04em}
+.btn.gold{background:linear-gradient(135deg,#f3dfa6,#c8a565);color:#1a2438;box-shadow:0 8px 24px rgba(200,165,101,.35)}
+.btn.navy{background:var(--navy);color:#fff}
+.dots{position:absolute;bottom:18px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:3}
+.dots i{width:9px;height:9px;border-radius:50%;background:#9aa6b8;opacity:.5}.dots i.on{background:var(--gold);opacity:1;width:26px;border-radius:9px}
+@media(max-width:760px){.cols,.feat{grid-template-columns:1fr}.slide{justify-content:flex-start;padding-top:40px}}
+/* ---------- app ---------- */
+#app{display:none;min-height:100%}
+#app.on{display:flex}
+aside{width:240px;background:linear-gradient(180deg,var(--navy),var(--navyd));color:#dde5f0;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;flex:none}
+aside .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 16px}
+aside .brand img{width:42px;height:42px;border-radius:11px}
+aside .brand b{font:700 20px Georgia,serif;letter-spacing:.1em;color:var(--gold2)}aside .brand small{display:block;font-size:10px;letter-spacing:.14em;color:#9fb0c7}
+aside a{display:block;padding:10px 12px;border-radius:10px;color:#cfd9e8;text-decoration:none;cursor:pointer;font-weight:500}
+aside a:hover{background:rgba(255,255,255,.07)}aside a.on{background:rgba(200,165,101,.18);color:var(--gold2);box-shadow:inset 3px 0 0 var(--gold)}
+aside .fab{background:#fff;border-radius:12px;padding:8px 10px 6px;margin:0 2px 14px;text-align:center}aside .fab small{display:block;font-size:9px;letter-spacing:.2em;color:#8a7a6f;font-weight:700}aside .fab img{width:100%;max-height:54px;object-fit:contain}aside .sp{flex:1}aside .who{font-size:12px;color:#9fb0c7;padding:8px 10px}
+main{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:14px 26px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.top h1{font-size:22px;color:var(--ink);flex:1}
+.seg{display:inline-flex;background:#eef1f6;border-radius:99px;padding:3px}.seg button{border:0;background:none;padding:7px 16px;border-radius:99px;font-weight:600;color:var(--muted)}.seg button.on{background:var(--navy);color:var(--gold2)}
+.page{padding:22px 26px 60px;max-width:1280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:18px;box-shadow:0 4px 18px rgba(17,29,48,.04)}
+.card h3{font-size:18px;margin-bottom:12px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c12{grid-column:span 12}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cfd7e3;border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:2px solid rgba(200,165,101,.55);border-color:var(--gold)}
+.b{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--navy);color:#fff}.b.g{background:linear-gradient(135deg,#f3dfa6,#c8a565);color:#1a2438}.b.r{background:#fbeaea;color:var(--red)}.b.l{background:#eef1f6;color:var(--navy)}.b.s{padding:6px 11px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse}th{background:var(--navy);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:10px;text-align:left;white-space:nowrap}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:hover td{background:#fafbfd}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--line)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.t-y{background:#fff4d6;color:#8a5b00}.t-g{background:#dcf5e8;color:#066a45}.t-b{background:#e1ecfb;color:#1a4f9c}.t-r{background:#fbe3e3;color:#a02f2f}.t-n{background:#eceff4;color:#55637a}
+.comp{background:#e9f8ee;border:1px solid #bfe6cc;border-radius:12px;padding:12px 14px;font-size:14px}
+.lim{background:#f4f6fa;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:#44546b}
+.err{background:#fdeeee;border:1px solid #f3c6c6;color:#9b2c2c;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:13.5px}.wrn{background:#fff7e0;border:1px solid #f2dfa1;color:#7a5a00;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;border-top:3px solid var(--gold)}.kpi b{display:block;font:700 26px Georgia,serif;color:var(--ink)}.kpi span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.price{font:700 22px Georgia,serif;color:var(--ink)}.muted{color:var(--muted)}.right{text-align:right}
+#doc{position:fixed;inset:0;background:rgba(10,19,34,.75);z-index:80;overflow:auto;padding:24px}
+#doc .sheet{background:#fff;max-width:900px;margin:0 auto;padding:30px 34px;border-radius:6px;color:#111}
+#doc .bar{max-width:900px;margin:0 auto 12px;display:flex;gap:10px;justify-content:flex-end}
+.dh{display:flex;gap:18px;align-items:center;border-bottom:3px solid var(--gold);padding-bottom:12px;margin-bottom:12px}.dh img{max-height:70px;max-width:180px}
+.dt{font:700 24px Georgia,serif;letter-spacing:.2em;text-align:center;margin:6px 0 12px}
+.sheet table th{background:#222;font-size:11px}.sheet td{font-size:12.5px;padding:7px}
+@media print{body *{visibility:hidden}#doc,#doc *{visibility:visible}#doc{position:absolute;inset:0;background:#fff;padding:0}#doc .bar{display:none}#doc .sheet{padding:0;max-width:none}}
+@media(max-width:900px){aside .fab{display:none}aside{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;overflow:auto;padding:6px;z-index:20}aside .brand,aside .sp,aside .who{display:none}#nav{display:flex;flex-direction:row;gap:4px;overflow-x:auto;width:100%}aside a{white-space:nowrap;padding:9px 12px;flex:0 0 auto}#app{flex-direction:column}.page{padding:16px 14px 90px}.kpis{grid-template-columns:1fr 1fr}.c2,.c3,.c4,.c6{grid-column:span 12}.top{padding:12px 14px}}
+</style></head><body>
+
+<div id="intro">
+ <section class="slide on" id="s1">
+  <div class="box">
+   <img class="logo" src="assets/stratechne.png" alt="Stratéchne – Estratégia, Gestão e Tecnologia">
+   <div class="kick">Quem somos</div>
+   <h2>Estratégia, gestão e tecnologia a serviço de quem produz e vende</h2>
+   <p>A Stratéchne ajuda empresas a transformar a rotina em processos simples, organizados e que dão resultado: da estratégia ao sistema que a coloca em prática.</p>
+   <div class="pillars"><span>Estratégia</span><span>Gestão</span><span>Tecnologia</span></div>
+   <div class="cols">
+    <div><h3>Como surgiu</h3><p style="font-size:15px;margin:0">Tudo começou dentro de uma loja de cortinas e persianas. A necessidade de calcular orçamentos com precisão, controlar estoque e financeiro e deixar de depender de planilhas e mensagens levou à criação de um sistema próprio. Quando outras empresas viram o resultado, pediram o mesmo.</p></div>
+    <div><h3>O que fazemos hoje</h3><p style="font-size:15px;margin:0">Conhecemos a operação de perto, simplificamos e automatizamos. Entregamos sistemas de gestão para varejo, agro e indústria, com consultoria financeira e estratégica para que a tecnologia traga resultado de verdade.</p></div>
+   </div>
+   <p style="margin-top:26px"><button class="btn navy" onclick="go(1)">Continuar →</button></p>
+  </div>
+ </section>
+ <section class="slide" id="s2">
+  <div class="head"><img src="assets/tramma-512.png" alt=""><div><div class="name">TRAMMA</div><div class="sub">PERSIANAS E CORTINAS</div></div></div>
+  <div class="forwho"><span>Demonstração preparada para</span><img src="assets/requinte-logo.jpg" alt="Persianas Requinte"></div>
+  <p class="lead">A Tramma conecta a fábrica às suas lojas. A loja cota com as regras e os preços da fábrica, aplica a sua margem e envia o pedido. A fábrica recebe, libera, produz e informa cada etapa, sem telefone e sem redigitar.</p>
+  <div class="feat">
+   <div><b>Cotação inteligente</b><span>Medidas, limites e acessórios validados na hora, conforme a tabela da fábrica.</span></div>
+   <div><b>Sua marca, sua margem</b><span>Orçamento ao cliente final com o seu logotipo e o seu markup.</span></div>
+   <div><b>Cotação e orçamento em PDF</b><span>Um documento com custo para a fábrica e outro com preço de venda para o cliente.</span></div>
+   <div><b>Pedido direto na fábrica</b><span>Da cotação ao pedido com um clique, sem retrabalho.</span></div>
+   <div><b>Acompanhe a produção</b><span>Liberação, produção e entrega com datas, em tempo real.</span></div>
+   <div><b>Financeiro em dia</b><span>Boletos, vencimentos e atrasos organizados por pedido.</span></div>
+  </div>
+  <div class="welcome">Seja bem-vindo!</div>
+  <button class="btn gold" onclick="go(2)">Continuar →</button>
+ </section>
+ <section class="slide" id="s3">
+  <div class="head"><img src="assets/tramma-192.png" alt=""><div><div class="name" style="font-size:clamp(30px,5vw,48px)">VERSÃO DEMO</div><div class="sub">DEMONSTRAÇÃO • NÃO É O SISTEMA FINAL</div></div></div>
+  <div class="lead" style="margin-top:22px">Antes de entrar, três avisos importantes:</div>
+  <div class="feat">
+   <div><b>Dados não são gravados</b><span>Nada é enviado ou salvo em servidor. As cotações e pedidos que você criar ficam apenas neste navegador e podem ser apagados a qualquer momento em “Reiniciar dados”.</span></div>
+   <div><b>Dados de exemplo</b><span>Loja, pedidos, boletos e clientes são fictícios, criados só para a demonstração.</span></div>
+   <div><b>Regras e preços da fábrica</b><span>Calculados com a tabela da Requinte (julho/2026). Alguns produtos e opções ainda serão incluídos na versão completa.</span></div>
+  </div>
+  <div class="welcome">Explore à vontade!</div>
+  <button class="btn gold" onclick="enterApp()">Entrar no sistema →</button>
+ </section>
+ <div class="dots"><i class="on"></i><i></i><i></i></div>
+</div>
+
+<div id="app">
+ <aside>
+  <div class="brand"><img src="assets/tramma-192.png" alt=""><div><b>TRAMMA</b><small>PERSIANAS E CORTINAS</small></div></div>
+  <div class="fab"><small>FORNECEDOR</small><img src="assets/requinte-logo.jpg" alt="Persianas Requinte"></div>
+  <div id="nav"></div><div class="sp"></div><div class="who" id="who"></div>
+ </aside>
+ <main><div class="top"><h1 id="ttl"></h1><div class="seg" id="seg"><button data-r="loja">Portal da Loja</button><button data-r="fabrica">Painel da Fábrica</button></div><button class="b l s" onclick="resetDemo()">Reiniciar dados</button></div><div class="page" id="pg"></div></main>
+</div>
+<div id="doc" class="hidden"></div>
+<script>
+var db={settings:{cashDiscount:0,p10Divisor:1},cardFees:{}},draft={environments:[]};
+var stock=function(){return ''},renderPage=function(){},save=function(){},money=function(v){return 'R$ '+(Number(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function cash(p){return p}function p10(p){return p}
+var summaryTable=function(){return ''},home=function(){return ''};window.documentHtml=function(q){return ''};
+</script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>

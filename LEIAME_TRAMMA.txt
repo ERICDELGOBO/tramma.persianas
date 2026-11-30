@@ -1,0 +1,19 @@
+TRAMMA - PERSIANAS E CORTINAS - DEMONSTRAÇÃO V0.2 (identidade Persianas Requinte)
+
+COMO PUBLICAR (sem banco, sem secrets)
+1. Crie um repositório novo no GitHub (ex.: tramma-demo) e arraste o conteúdo desta pasta.
+2. Cloudflare > Workers & Pages > Create > Pages > conecte o repositório.
+   Build command: (vazio)   Output directory: /   -> Deploy.
+3. Abra o endereço .pages.dev e use Ctrl+F5.
+
+COMO FUNCIONA
+- Tela 1: Stratéchne. Tela 2: Tramma (boas-vindas). Tela 3: sistema (sem volta à apresentação; ao atualizar a página dentro da mesma aba, continua no sistema).
+- A fábrica da demonstração é Persianas Requinte (logo na apresentação, no menu e na cotação).
+- Dados de teste ficam no navegador (botão "Reiniciar dados" recomeça a demonstração).
+- Alternador no topo: Portal da Loja / Painel da Fábrica.
+- Cálculo: tabelas e regras Requinte já carregadas (engine.js). Cotação = custo da fábrica; orçamento = custo x markup da loja.
+
+PORTAL DA LOJA: nova cotação (limites e alertas), cotação (custo) e orçamento (venda) para imprimir/PDF, cotações salvas -> transformar em pedido, pedidos com status, boletos, gerencial (dados da loja, logotipo, markup global e por grupo, markup por item).
+PAINEL DA FÁBRICA: painel, pedidos recebidos (liberar financeiro, mudar status), lojas, estoque, tabela de preços e regras.
+
+PRÓXIMOS PASSOS: banco D1 com login por loja e por fábrica, tabelas Excel completas da Requinte, regras de acionamento/guia/base/corrente, ordem de produção.
