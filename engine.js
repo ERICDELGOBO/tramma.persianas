@@ -63,8 +63,17 @@ if(!window.__ok)throw new Error('Demo não autorizada neste endereço');
   }
   const mkOf = it => (it.mk === undefined || it.mk === null || it.mk === '') ? num(S().mk) : num(it.mk);
   const byKey = k => items().find(x => x.k === k);
-  const modelIdx = (type, fin) => type === 'ROLO' ? (fin === 'SEM' ? 0 : 1) : type === 'ROMANA' ? 2 : type === 'CASCADE' ? 3 : type === 'STRIPE' ? (fin === 'SEM' ? 0 : 1) : 0;
-  const priceOf = (it, type, fin) => { const v = it.p && it.p[modelIdx(type, fin)]; return v > 0 ? v : null; };
+  // Tabela normal: col. 1 = rolô/stripe com barra niveladora (bandô cobrado à parte por ml).
+  // Tabela PROMOCIONAL: col. 0 = SEM BANDÔ (barra niveladora / caixa box) e col. 1 = COM BANDÔ (bandô já embutido no m²).
+  const modelIdx = (type, fin, pr) => (type === 'ROLO' || type === 'STRIPE')
+    ? (pr ? (fin === 'BANDO' ? 1 : 0) : (fin === 'SEM' ? 0 : 1))
+    : type === 'ROMANA' ? 2 : type === 'CASCADE' ? 3 : 0;
+  // Desconto da revenda sobre a tabela normal (não vale para itens promocionais). Grupos: ROLO, STRIPE, H (horizontal), V (vertical)
+  const descGrp = type => FAMGRP(type) === 'H' ? 'H' : FAMGRP(type) === 'V' ? 'V' : type === 'STRIPE' ? 'STRIPE' : 'ROLO';
+  const descOf = (it, type) => it && it.pr ? 0 : num((S().desc || {})[descGrp(type)]);
+  const net = (v, d) => Math.round(v * (1 - d / 100) * 100) / 100;
+  const area2 = v => Math.round(v * 100 + 1e-7) / 100;
+  const priceOf = (it, type, fin) => { const v = it.p && it.p[modelIdx(type, fin, !!it.pr)]; return v > 0 ? v : null; };
   function listFor(type, fin) {
     return items().filter(it => it.f === TYPE_FAM[type] && !it.off && priceOf(it, type, fin));
   }
@@ -102,7 +111,7 @@ if(!window.__ok)throw new Error('Demo não autorizada neste endereço');
     return { amb: '', type: 'ROLO', fin: 'BARRA', key: '', w: '', h: '', parts: 1, sup: false, side: 'DIREITO', sides: [], msides: [], cmdH: '', plus: 'auto', band: 'BRANCO',
       motor: false, mqty: 1, mkey: 'AUTO', volt: '220', mside: 'DIREITO', ctrl: '', cqty: 1,
       degrade: false, trRev: false, trMont: false, sanefa: 'NONE', sanBranca: false, recorte: false, supG: 0, supP: 0, garras: 0,
-      ccode: '', xcolors: 0, nylon: false, diag: false, ar: false, bastao: false, entre: false, afast: 0, presilha: 0, pers: false };
+      ccode: '', ang: false, angSide: 'DIREITO', obs: '', xcolors: 0, nylon: false, diag: false, ar: false, bastao: false, entre: false, afast: 0, presilha: 0, pers: false };
   }
   function calc(sp) {
     const R = { errors: [], warns: [], notes: [], consult: [], ok: false }, set = S();
@@ -110,7 +119,9 @@ if(!window.__ok)throw new Error('Demo não autorizada neste endereço');
     if (!it) { R.errors.push('Selecione coleção e cor.'); return R; }
     const type = sp.type, grp = FAMGRP(type), W = num(sp.w), H = num(sp.h);
     if (!(W > 0 && H > 0)) { R.errors.push('Informe largura e altura.'); return R; }
-    const price = priceOf(it, type, sp.fin); if (!price) { R.errors.push('Este item não tem preço para o tipo escolhido.'); return R; }
+    const tabPrice = priceOf(it, type, sp.fin); if (!tabPrice) { R.errors.push('Este item não tem preço para o tipo escolhido.'); return R; }
+    const desc = descOf(it, type), price = net(tabPrice, desc); R.tabPrice = tabPrice; R.desc = desc;
+    if (desc > 0) R.notes.push('Desconto da revenda ' + String(desc).replace('.', ',') + '%: R$ ' + tabPrice.toFixed(2).replace('.', ',') + ' → R$ ' + price.toFixed(2).replace('.', ',') + '/m²');
     if (it.x) R.consult.push('Item da coleção marcado SOB CONSULTA / consultar estoque');
     const parts = Math.max(1, Math.min(grp === 'H' ? 3 : 4, sp.fin === 'BOX' ? 1 : (num(sp.parts) || 1)));
     const gap = parts > 1 ? 1.5 : 0, pwCm = (W - gap * (parts - 1)) / parts, pw = pwCm / 100, h = H / 100;
@@ -132,11 +143,11 @@ if(!window.__ok)throw new Error('Demo não autorizada neste endereço');
       R.area = area * parts;
       const tubeRule = pw > (stripe ? 2.5 : 2.3) + 1e-9; tube = tubeRule ? 50 : 38;
       R.tubeRule = tubeRule;
-      R.perPartArea = area; R.ba = ba; bill = Math.max((W / 100) * hb, 1.2) * mult;
+      R.perPartArea = area; R.ba = ba; bill = Math.max(area2((W / 100) * hb), 1.2) * mult;
     } else if (grp === 'V') {
       const hv = Math.max(h, 1.5), area = (W / 100) * h; let ba = Math.max((W / 100) * hv, 1.5);
       if (area < 1.5 || h < 1.5) R.notes.push('Vertical: cobrança mínima de 1,50 m² e altura mínima 1,50 m.');
-      R.area = area; bill = ba;
+      R.area = area; bill = Math.max(area2((W / 100) * hv), 1.5);
     } else { // horizontal
       if (pw < 0.3 - 1e-9 || pw > 2.7 + 1e-9) R.errors.push('Horizontal: largura entre 0,30 m e 2,70 m' + (parts > 1 ? ' por parte.' : '.'));
       if (h > 2.8 + 1e-9) R.errors.push('Horizontal: altura máxima de 2,80 m (acima as lâminas não fecham totalmente).');
@@ -144,7 +155,7 @@ if(!window.__ok)throw new Error('Demo não autorizada neste endereço');
       if (area > maxA + 1e-9) R.errors.push(`Área por parte (${area.toFixed(2)} m²) acima do máximo de ${maxA} m². ${parts < 3 ? 'Use mais partes (duplex/triplex).' : ''}`);
       const ba = Math.max(pw * Math.max(h, 1), 1);
       if (area < 1 || h < 1) R.notes.push('Horizontal: cobrança mínima de 1,00 m².');
-      R.area = area * parts; bill = Math.max((W / 100) * Math.max(h, 1), 1);
+      R.area = area * parts; bill = Math.max(area2((W / 100) * Math.max(h, 1)), 1);
     }
     // --- custo do tecido ---
     let mult2 = 1;
@@ -217,10 +228,12 @@ if(!window.__ok)throw new Error('Demo não autorizada neste endereço');
       }
       if (sp.fin === 'BANDO') {
         if (it.pr) R.notes.push('Valor promocional: somente com base redonda, sem desconto adicional.');
-        if (it.pr) R.notes.push('Bandô ' + (sp.band || '') + ' (incluso no preço promocional)');
-        else { const v = boxPrice('bando') * pw * parts; costAcc += v; lines.push(['Bandô colorido (' + (pw * parts).toFixed(2) + ' ml)', v]); R.notes.push('Bandô ' + (sp.band || '') + ' (adicional por metro linear)'); if (h > 3.2 + 1e-9) R.warns.push('Bandô acima de 3,20 m de altura: confirme o preço com a Requinte.'); }
+        if (it.pr) R.notes.push('Bandô ' + (sp.band || '') + ' — preço promocional COM BANDÔ (bandô já incluso no m², sem cobrança à parte)');
+        else { const ml = W / 100, un = net(boxPrice('bando'), desc), v = un * ml; costAcc += v; R.bando = { ml, un, cost: v, cor: sp.band || 'BRANCO', ang: sp.ang ? sp.angSide : '' }; lines.push(['Bandô ' + (sp.band || 'BRANCO') + ' ' + ml.toFixed(2) + ' ml × R$ ' + un.toFixed(2).replace('.', ','), v]); R.notes.push('Bandô ' + (sp.band || '') + ': ' + ml.toFixed(2).replace('.', ',') + ' ml × R$ ' + un.toFixed(2).replace('.', ',') + ' (cobrado por metro linear da largura)'); if (h > 3.2 + 1e-9) R.warns.push('Bandô acima de 3,20 m de altura: confirme o preço com a Requinte.'); }
       }
-      if (sp.fin === 'BARRA') R.notes.push('Barra niveladora');
+      if (sp.fin === 'BANDO' && sp.ang) R.notes.push('Cortina em ângulo: bandô com corte de 45° do lado ' + (sp.angSide === 'ESQUERDO' ? 'ESQUERDO' : 'DIREITO') + ' (Requinte elimina a tampa desse lado, sem custo adicional)');
+      if (sp.fin === 'BARRA') R.notes.push(it.pr ? 'Barra niveladora — preço promocional SEM BANDÔ' : 'Barra niveladora');
+      if (sp.fin === 'BOX' && it.pr) R.notes.push('Caixa box sobre o preço promocional SEM BANDÔ');
       if (parts > 1) {
         if (mot && mot.qty === 1) { /* suportes com rolamento calculados no motor */ }
         else if (sp.sup === true) { const v = 9.4 * (parts - 1); costAcc += v; lines.push([`Suporte(s) intermediário(s) ×${parts - 1} (fresta 1,5 cm)`, v]); R.notes.push(`${PN[parts]}: suportes intermediários ×${parts - 1} — 1 comando para as ${parts} partes`); }
@@ -599,5 +612,5 @@ if(!window.__ok)throw new Error('Demo não autorizada neste endereço');
   const _stock = stock;
   stock = function () { return window.stockFilter === 'PERSIANAS' ? stockHtml() : _stock.apply(this, arguments); };
 
-  window.__rqt = { calc, defaults, items, CAT, S, MOTORS, CONTROLS, BOXI, TYPES, TYPE_FAM, SANEFAS, priceOf, FAMGRP, CHAIN, num };
+  window.__rqt = { descGrp, calc, defaults, items, CAT, S, MOTORS, CONTROLS, BOXI, TYPES, TYPE_FAM, SANEFAS, priceOf, FAMGRP, CHAIN, num };
 })();
